@@ -56,4 +56,47 @@ This example will however give no config options to the user and wont run a proc
 
 ##Processor Functions##
 ###pre_processor($config, $form)###
+`$config` Is the array containing the processors configuration
+`$form` is the full form structure
+
 This function handles verification/validation of submission. It is not intended on doing anything other than checking all requirements are met.
+To break the process return a break array:
+```php
+$break = array(
+	'type'	 =>	'break type [error|success|info|warning]', // sets banner color/class
+	'note'	 =>	'note to display to user',
+	'fields'	 =>	array( // optional if fields have failed.
+		'field_id'	=>	'fail reason'
+	)
+);
+return $break;
+```
+The variable `$transdata` is globalized here for you to be able to read from and write to. This allows you to store data regarding the your process in the event you need break the process i.e a redirect.
+
+###process($config, $form)###
+`$config` Is the array containing the processors configuration
+`$form` is the full form structure
+
+
+This function is intended on doing something with the data after it has been validated.
+
+Returning an array creates entry meta data which is displayed in a tab in the Entry Viewer:
+![meta tab](http://cl.ly/image/0Z3n1q3A3e0T/meta-tab.png)
+
+If you need to break a processes chain, it can only be done by setting an error in the globalized transdata:
+```php
+$transdata['error'] = 'Reason for breaking';
+```
+This is not a return, it's globalized and is checked after each process. Once set, no further processing takes place and the user is returned to the form to display the error.
+This is ONLY for urgent errors as resubmitting will run previous processes again . The validation pre_process should check data first. (you can use the transdata to store process information to prevent reprocessing if needed).
+```
+
+###post_processor($config, $form)###
+`$config` Is the array containing the processors configuration
+`$form` is the full form structure
+
+This function is intended for finishing off after complete success where resubmission cannot take place. Like sending notifications. This process cannot be broken out of.
+
+As in the `process`, returning an array creates entry meta data which is displayed in a tab in the Entry Viewer.
+
+The `$transdata` value, while still available and globalized, will be deleted after these have completed, so saving data to it is not necessary.
