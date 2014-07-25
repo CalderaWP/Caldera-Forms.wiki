@@ -9,23 +9,33 @@ function my_form_processor($processors){
 		"name"				=>	'My Form Processor',
 		"description"		=>	'What my processor does',
 		"icon" 				=>	plugin_dir_url( __FILE__ ) . 'my-icon.png',
-		"pre_processor"		=>	'function_to_run_pre_process',
-		"processor"			=>	'function_to_run_process',
-		"post_processor"	=>	'function_to_run_post_process',
+		"author"			=>	'David Cramer',
+		"author_url"		=>	'http://digilab.co.za',
 		"template"			=>	plugin_dir_path( __FILE__ ) . "config_template.php",
 		"default"			=>	array(
 			'config_option'		=>	"default_value",
 			'another_option'	=>	"another_default_value",
-		)
+		),
+		"pre_processor"		=>	'function_to_run_pre_process',
+		"processor"			=>	'function_to_run_process',
+		"post_processor"	=>	'function_to_run_post_process',
+		"magic_tags"		=>	array(
+			'returned_meta_value',
+			'another_value',
+			'type_based_value'	=>	array(
+				'text',
+				'email'
+			)
+		),
+		"meta_template"		=>	plugin_dir_path( __FILE__ ) . "meta_template.php"
 	);
 	return $processors;
 }
 ```
-Not all options are required. The bear minimum are:
+Only the `name` is required. A bear minimium example:
 ```php
 	$processors['my_processor_slug'] = array(
-		"name"				=>	'My Form Processor',
-		"description"		=>	'What my processor does',
+		"name"				=>	'My Form Processor'
 	);
 ```
 This example will however give no config options to the user and wont run a process since there are no processor functions at all. You can hook in though and run them manually if needed.
