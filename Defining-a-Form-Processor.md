@@ -28,3 +28,18 @@ Not all options are required. The bear minimum are:
 		"description"		=>	'What my processor does',
 	);
 ```
+This example will however give no config options to the user and wont run a process since there are no processor functions at all. You can hook in though and run them manually if needed.
+
+##Processor Config Options##
+* name [string]
+* description [string]
+* icon [string:url to 64x64 icon file]
+* author [string authors name]
+* author_url [string:url to authors website]
+* template [string:path to handlebars config template]
+* default [array key=>value of default config options]
+* pre_processor [string|array function to run process]
+* processor [string|array function to run process]
+* post_processor [string|array function to run process]
+* magic_tags [array of returned values from processor (process & post_process only)]
+* meta_template [string:path to handlebars template for displaying process meta data (magic_tags) ]
