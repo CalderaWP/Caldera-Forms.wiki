@@ -53,3 +53,7 @@ This example will however give no config options to the user and wont run a proc
 * post_processor [string|array function to run process]
 * magic_tags [array of returned values from processor (process & post_process only)]
 * meta_template [string:path to handlebars template for displaying process meta data (magic_tags) ]
+
+##Processor Functions##
+###pre_processor($config, $form)###
+This function handles verification/validation of submission. It is not intended on doing anything other than checking all requirements are met.
