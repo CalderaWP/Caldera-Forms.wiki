@@ -40,6 +40,8 @@ Only the `name` is required. A bear minimium example:
 ```
 This example will however give no config options to the user and wont run a process since there are no processor functions at all. You can hook in though and run them manually if needed.
 
+![Form Processors list](http://cl.ly/image/1C1N0k3J1J0n/form-processors.png)
+
 ##Processor Config Options##
 * name [string]
 * description [string]
