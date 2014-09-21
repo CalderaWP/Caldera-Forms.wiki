@@ -55,6 +55,7 @@ This example will however give no config options to the user and wont run a proc
 * post_processor [string|array function to run process]
 * magic_tags [array of returned values from processor (process & post_process only)]
 * meta_template [string:path to handlebars template for displaying process meta data (magic_tags) ]
+* conditionals [boolean : default true - false disabled conditionals (always use) ] 
 
 ##Processor Functions##
 ###pre_processor($config, $form)###
